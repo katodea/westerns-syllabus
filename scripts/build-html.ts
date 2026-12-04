@@ -129,7 +129,7 @@ async function main() {
     <title>The Syllabus of Western Films</title>
     <meta
       name="description"
-      content="A comprehensive syllabus of influential and notable Western films."
+      content="A comprehensive syllabus of ${totalMovies} influential and notable Western films."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
