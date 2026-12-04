@@ -129,7 +129,7 @@ async function main() {
     <title>The Syllabus of Western Films</title>
     <meta
       name="description"
-      content="A curated syllabus of ${totalMovies} essential Westerns across five eras: Classics, Spaghetti, Revisionist, Acid, and Modern — plus a printable checklist PDF."
+      content="A comprehensive syllabus of ${totalMovies} influential and notable Western films."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
