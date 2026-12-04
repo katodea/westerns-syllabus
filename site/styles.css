@@ -1,0 +1,538 @@
+:root {
+  --color-classics: #e65650;
+  --color-spaghetti: #ff8a00;
+  --color-revisionist: #5284ec;
+  --color-acid: #9c55da;
+  --color-modern: #2f9e68;
+  --color-ink: #fffdfa;
+  --color-ink-muted: rgba(255, 253, 250, 0.92);
+  --color-dark: #333333;
+
+  --font-hero: 'Ewert', Georgia, serif;
+  --font-marquee: 'Playfair Display SC', Georgia, serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-mono);
+  color: var(--color-ink);
+  background-color: var(--color-ink);
+}
+
+a {
+  color: inherit;
+}
+
+/* ==========================================================================
+   Hero Section — Sunset Mesh Gradient + Ewert Wordmark
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background-color: #f06e32;
+  background-image:
+    radial-gradient(ellipse 88% 78% at 10% 14%, #e65750 0%, transparent 64%),
+    radial-gradient(ellipse 84% 76% at 92% 12%, #f9b508 0%, transparent 66%),
+    radial-gradient(ellipse 78% 72% at 14% 78%, #ff8200 0%, transparent 64%),
+    radial-gradient(ellipse 82% 74% at 88% 86%, #e6584f 0%, transparent 66%);
+  overflow: hidden;
+}
+
+.hero-screen {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
+}
+
+.hero-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  padding-top: 2rem;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-hero);
+  font-weight: 400;
+  font-size: clamp(2rem, 9.6vw, 7.75rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #fffdfa;
+  -webkit-text-stroke: 1.5px rgba(51, 51, 51, 0.55);
+  paint-order: stroke fill;
+  text-shadow: 0 2px 24px rgba(130, 38, 12, 0.14);
+}
+
+.hero-subtitle {
+  margin: 1.15rem 0 0;
+  font-family: var(--font-mono);
+  font-style: italic;
+  font-size: clamp(0.84rem, 1.35vw, 1.05rem);
+  letter-spacing: 0.04em;
+  color: rgba(255, 253, 250, 0.92);
+}
+
+.hero-footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 0.5rem;
+}
+
+.pdf-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.62rem 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: #fffdfa;
+  border: 1.5px solid rgba(255, 253, 250, 0.9);
+  background: rgba(255, 253, 250, 0.1);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.pdf-button:hover,
+.pdf-button:focus-visible {
+  background: #fffdfa;
+  color: #333333;
+  border-color: #fffdfa;
+  outline: none;
+}
+
+/* ==========================================================================
+   Intro / Liner Notes Card (Solid Warm Paper over Sunset)
+   ========================================================================== */
+
+.intro-band {
+  width: 100%;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem) clamp(4rem, 8vw, 6.5rem);
+  color: var(--color-dark);
+}
+
+.intro-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  background-color: var(--color-ink);
+  border: 1.5px solid var(--color-dark);
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 4.5vw, 3.25rem);
+}
+
+.intro-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.intro-body p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.84rem, 1.05vw, 0.92rem);
+  line-height: 1.75;
+  color: var(--color-dark);
+}
+
+.intro-notes {
+  padding-top: 0.25rem;
+}
+
+.intro-notes ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.intro-notes li {
+  font-family: var(--font-mono);
+  font-size: clamp(0.82rem, 1vw, 0.88rem);
+  line-height: 1.65;
+  color: var(--color-dark);
+}
+
+.intro-body a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  transition: opacity 150ms ease;
+}
+
+.intro-body a:hover,
+.intro-body a:focus-visible {
+  opacity: 0.65;
+  outline: none;
+}
+
+/* ==========================================================================
+   Era Sections & Repeating Playfair Display Marquee Header
+   ========================================================================== */
+
+.era-section {
+  background-color: var(--era-bg);
+  padding-bottom: clamp(3.5rem, 7vw, 6.25rem);
+  overflow-x: clip;
+}
+
+.era-marquee {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-ink);
+  padding: 0.12rem 0 0.68rem;
+  user-select: none;
+}
+
+.era-marquee-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  white-space: nowrap;
+  margin-left: -2.4ch;
+  font-family: var(--font-marquee);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 5.2vw, 4.1rem);
+  line-height: 0.92;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.marquee-solid {
+  margin: 0;
+  display: inline;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: var(--era-bg);
+}
+
+.marquee-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--era-bg);
+}
+
+/* ==========================================================================
+   Poster Grids & Captions
+   ========================================================================== */
+
+.era-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.1rem, 4vw, 3rem) 0;
+}
+
+.era-section--revisionist .era-inner,
+.era-section--modern .era-inner {
+  max-width: 1180px;
+}
+
+.film-grid {
+  display: grid;
+  gap: clamp(1.75rem, 3.2vw, 2.75rem) clamp(1rem, 2.4vw, 1.85rem);
+  align-items: start;
+}
+
+/* 3-column eras: Classics & Acid */
+.film-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* 4-column eras: Revisionist & Modern */
+.film-grid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.8vw, 2.35rem) clamp(0.9rem, 1.8vw, 1.45rem);
+}
+
+/* Staggered 2-3-2 centered layout: Spaghetti */
+.film-grid--spaghetti {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.film-grid--spaghetti .film-card {
+  grid-column: span 2;
+}
+
+.film-grid--spaghetti .film-card:nth-child(1) {
+  grid-column: 2 / span 2;
+}
+
+.film-grid--spaghetti .film-card:nth-child(2) {
+  grid-column: 4 / span 2;
+}
+
+.film-grid--spaghetti .film-card:nth-child(3) {
+  grid-column: 1 / span 2;
+}
+
+.film-grid--spaghetti .film-card:nth-child(4) {
+  grid-column: 3 / span 2;
+}
+
+.film-grid--spaghetti .film-card:nth-child(5) {
+  grid-column: 5 / span 2;
+}
+
+.film-grid--spaghetti .film-card:nth-child(6) {
+  grid-column: 2 / span 2;
+}
+
+.film-grid--spaghetti .film-card:nth-child(7) {
+  grid-column: 4 / span 2;
+}
+
+.film-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.poster-link {
+  display: block;
+  text-decoration: none;
+}
+
+.poster-link:focus-visible {
+  outline: none;
+}
+
+.poster-frame {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background-color: rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    outline-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poster-link:hover .poster-frame,
+.poster-link:focus-visible .poster-frame {
+  transform: translate(-6px, -6px);
+  outline-color: var(--era-bg);
+  box-shadow: 7px 7px 0 0 var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-frame {
+    transition: none;
+  }
+  .poster-link:hover .poster-frame,
+  .poster-link:focus-visible .poster-frame {
+    transform: none;
+    box-shadow: 0 0 0 3px var(--color-ink);
+  }
+}
+
+.poster-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.film-caption {
+  margin-top: 0.58rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  font-family: var(--font-mono);
+  line-height: 1.38;
+}
+
+.film-title {
+  font-style: italic;
+  font-size: clamp(0.75rem, 1.02vw, 0.9rem);
+  color: #fffdfa;
+}
+
+.film-director {
+  font-style: normal;
+  font-size: clamp(0.72rem, 0.95vw, 0.85rem);
+  color: rgba(255, 253, 250, 0.92);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--color-ink);
+  color: var(--color-dark);
+}
+
+.site-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 3.75rem) clamp(1.25rem, 4vw, 3rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-heading {
+  margin: 0;
+  font-family: var(--font-hero);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--color-dark);
+}
+
+.footer-credit {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: rgba(51, 51, 51, 0.78);
+}
+
+.tmdb-link {
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 150ms ease;
+}
+
+.tmdb-link:hover,
+.tmdb-link:focus-visible {
+  opacity: 0.78;
+  outline: none;
+}
+
+.tmdb-logo {
+  display: block;
+  height: 0.72rem;
+  width: auto;
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.4rem;
+}
+
+.pdf-button--footer {
+  color: var(--color-dark);
+  border-color: var(--color-dark);
+  background: transparent;
+}
+
+.pdf-button--footer:hover,
+.pdf-button--footer:focus-visible {
+  background: var(--color-dark);
+  color: var(--color-ink);
+  border-color: var(--color-dark);
+}
+
+.back-to-top {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: rgba(51, 51, 51, 0.78);
+  transition: color 150ms ease;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  color: var(--color-dark);
+  outline: none;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Orphan-Free Across All Viewports)
+   ========================================================================== */
+
+@media (max-width: 899px) {
+  /* Revisionist (16): skip 3-col (would leave 1 orphan) and drop straight to 2-col */
+  .era-section--revisionist .film-grid--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 680px;
+    margin: 0 auto;
+    gap: 1.75rem 1.35rem;
+  }
+
+  /* Modern (12): 3-col divides evenly into 4 full rows */
+  .era-section--modern .film-grid--four {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 559px) {
+  .film-grid--three,
+  .film-grid--four,
+  .film-grid--spaghetti,
+  .era-section--revisionist .film-grid--four,
+  .era-section--modern .film-grid--four {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 340px;
+    margin: 0 auto;
+    gap: 2.25rem;
+  }
+
+  .film-grid--spaghetti .film-card,
+  .film-grid--spaghetti .film-card:nth-child(n) {
+    grid-column: auto;
+  }
+
+  .film-title {
+    font-size: 0.85rem;
+  }
+
+  .film-director {
+    font-size: 0.8rem;
+  }
+
+  .era-marquee-track {
+    margin-left: -1.6ch;
+    font-size: 2rem;
+  }
+}

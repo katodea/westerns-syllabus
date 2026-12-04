@@ -1,0 +1,21 @@
+{
+  "name": "westerns-syllabus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A visual showcase and printable checklist for a 71-film Westerns syllabus.",
+  "scripts": {
+    "extract:posters": "node scripts/extract-posters.ts",
+    "fetch:posters": "node --env-file=.env scripts/fetch-posters.ts",
+    "fetch:wikipedia": "node --env-file=.env scripts/fetch-wikipedia.ts",
+    "build:html": "node scripts/build-html.ts",
+    "build:pdf": "node scripts/build-pdf.ts",
+    "preview": "npx serve site",
+    "deploy": "sf publish ./site"
+  },
+  "devDependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.34.1"
+  }
+}
